@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vision-agents-plugins-talksign"
+dynamic = ["version"]
+description = "Talksign sign language avatar plugin for Vision Agents"
+readme = "README.md"
+keywords = ["talksign", "sign language", "asl", "avatars", "AI", "voice agents", "agents"]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Talksign" }]
+dependencies = ["vision-agents>=0.6.9", "talksign[video]>=0.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]
+
+[project.urls]
+Documentation = "https://developer.talksign.co/docs"
+Website = "https://talksign.co"
+
+[tool.hatch.version]
+path = "vision_agents/plugins/talksign/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vision_agents"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/vision_agents"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
