@@ -127,3 +127,15 @@ def test_missing_key_and_bad_source():
         TalksignAvatarPublisher()
     with pytest.raises(ValueError):
         TalksignAvatarPublisher(api_key=KEY, text_source="audio")  # type: ignore[arg-type]
+
+
+async def test_avatar_visible_almost_at_once_before_any_reply(fake_api, frames):
+    """The idle lookup + download start when the agent joins: the avatar shows within ~0.3 s."""
+    agent, edge, tts, publisher = make_agent()
+    async with agent.join(FakeCall(), participant_wait_timeout=0):
+        await asyncio.sleep(0.8)
+    cs = colors(frames)
+    assert fake_api.avatar_gets == 1 and fake_api.texts == []
+    assert "black" in cs and cs.index("black") <= 9, cs[
+        :12
+    ]  # <= 0.3 s of plain background at 30 FPS

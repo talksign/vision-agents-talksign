@@ -143,6 +143,7 @@ class TalksignAvatarPublisher(VideoPublisher):
             fps=self.fps,
             **self._source_options,
         )
+        self._source.start()  # idle lookup + download now, so the avatar shows within ~0.3 s
         self._video_task = asyncio.create_task(self._run(), name="talksign_avatar_video")
 
     async def _run(self) -> None:
