@@ -12,14 +12,17 @@ requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Talksign" }]
-dependencies = ["vision-agents>=0.6.9", "talksign[video]>=0.2.0"]
+dependencies = ["vision-agents>=0.6.9,<0.7", "talksign[video]>=0.2.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]
 
 [project.urls]
-Documentation = "https://developer.talksign.co/docs"
-Website = "https://talksign.co"
+Homepage = "https://talksign.co"
+Documentation = "https://github.com/talksign/vision-agents-talksign#readme"
+Repository = "https://github.com/talksign/vision-agents-talksign"
+Issues = "https://github.com/talksign/vision-agents-talksign/issues"
+Changelog = "https://github.com/talksign/vision-agents-talksign/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "vision_agents/plugins/talksign/__init__.py"
