@@ -56,7 +56,7 @@ talksign.TalksignAvatarPublisher(
 
 ## Requirements
 
-- Python 3.10+, Vision Agents 0.6.9+ (tested with 0.6.9)
+- Python 3.11+, Vision Agents 0.6.9+ (tested with 0.6.9)
 - Talksign API key; Stream account for video calls
 
 ## Development

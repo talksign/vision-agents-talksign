@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Talksign sign language avatar plugin for Vision Agents"
 readme = "README.md"
 keywords = ["talksign", "sign language", "asl", "avatars", "AI", "voice agents", "agents"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Talksign" }]
